@@ -44,3 +44,42 @@ jobs:
     with:
       image: ${{ needs.pipeline.outputs.image }}
       digest: ${{ needs.pipeline.outputs.digest }}
+
+  deploy-web:
+    needs: pipeline
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Build
+        env:
+          VITE_GATEWAY_URL: https://api.spendwise.one
+          VITE_KEYCLOAK_ACCOUNT_URL: https://auth.spendwise.one/realms/spendwise/account
+        run: npm run build
+
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::775722456982:role/spendwise-web-deploy
+          aws-region: ap-south-1
+
+      - name: Upload to S3 and clear CloudFront cache
+        env:
+          BUCKET: ${{ vars.WEB_BUCKET }}
+          DISTRIBUTION_ID: ${{ vars.WEB_DISTRIBUTION_ID }}
+        run: |
+          aws s3 sync dist "s3://$BUCKET" --delete
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"

@@ -373,3 +373,19 @@ pre {
     transform: rotate(360deg);
   }
 }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav a {
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a.active {
+  color: var(--brand);
+}

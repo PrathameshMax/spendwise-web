@@ -1,16 +1,18 @@
+import { Link, useLocation } from 'react-router';
 import StatusBanner from '../components/StatusBanner.jsx';
 import usePageTitle from '../usePageTitle';
 
-export default function NotFoundPage({ path }) {
+export default function NotFoundPage() {
   usePageTitle('Page not found');
+  const { pathname } = useLocation();
   return (
     <>
       <StatusBanner tone="warning" title="Page not found">
-        There is no page at <code>{path}</code>.
+        There is no page at <code>{pathname}</code>.
       </StatusBanner>
-      <a className="button" href="/">
+      <Link className="button" to="/">
         Go to home
-      </a>
+      </Link>
     </>
   );
 }

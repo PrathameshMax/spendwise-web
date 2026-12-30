@@ -1,22 +1,30 @@
+import { BrowserRouter, Route, Routes } from 'react-router';
 import Layout from './components/Layout.jsx';
+import RequireSignIn from './components/RequireSignIn.jsx';
+import BudgetsPage from './pages/BudgetsPage.jsx';
+import DashboardPage from './pages/DashboardPage.jsx';
 import HomePage from './pages/HomePage.jsx';
-import LoginErrorPage from './pages/LoginErrorPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import TransactionsPage from './pages/TransactionsPage.jsx';
+import { SessionProvider } from './session.jsx';
 
-// Routes the gateway can send the browser to (SecurityConfig):
-//   /               after login and after logout
-//   /?login_error   when Keycloak or the code exchange fails
-function resolvePage() {
-  const { pathname, search } = window.location;
-  if (pathname !== '/' && pathname !== '/index.html') {
-    return <NotFoundPage path={pathname} />;
-  }
-  if (new URLSearchParams(search).has('login_error')) {
-    return <LoginErrorPage />;
-  }
-  return <HomePage />;
-}
-
+// URL -> page. Layout wraps every page; RequireSignIn wraps the ones that need a signed-in user.
 export default function App() {
-  return <Layout>{resolvePage()}</Layout>;
+  return (
+    <BrowserRouter>
+      <SessionProvider>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route element={<RequireSignIn />}>
+              <Route path="dashboard" element={<DashboardPage />} />
+              <Route path="transactions" element={<TransactionsPage />} />
+              <Route path="budgets" element={<BudgetsPage />} />
+            </Route>
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </SessionProvider>
+    </BrowserRouter>
+  );
 }

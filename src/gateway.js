@@ -112,3 +112,23 @@ export function describeProblem(result) {
   }
   return { title: `HTTP ${result.status}`, detail: typeof body === 'string' ? body.slice(0, 300) : null };
 }
+
+// Any answer that isn't 2xx, with what a page needs to explain it.
+export class ApiError extends Error {
+  constructor(result) {
+    const { title, detail } = describeProblem(result);
+    super(detail ? `${title}: ${detail}` : title);
+    this.name = 'ApiError';
+    this.status = result.status;
+    this.reference = result.correlationId ?? result.body?.requestId;
+  }
+}
+
+// GET a JSON resource through the gateway: its body on 2xx, an ApiError otherwise.
+export async function get(path) {
+  const result = await request(path);
+  if (!result.ok) {
+    throw new ApiError(result);
+  }
+  return result.body;
+}

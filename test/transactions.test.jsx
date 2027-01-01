@@ -36,7 +36,7 @@ test('it asks for the whole month, newest first, 50 to a page', async () => {
   const { from, to } = monthRange(currentMonth());
   expect(lastQuery().get('fromDate')).toBe(from);
   expect(lastQuery().get('toDate')).toBe(to);
-  expect(lastQuery().get('sort')).toBe('transactionDate,desc');
+  expect(lastQuery().getAll('sort')).toEqual(['transactionDate,desc', 'createdAt,desc']);
   expect(lastQuery().get('size')).toBe('50');
 });
 

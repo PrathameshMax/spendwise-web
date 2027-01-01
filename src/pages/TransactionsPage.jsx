@@ -12,7 +12,7 @@ export default function TransactionsPage() {
   usePageTitle('Transactions');
   const [month, setMonth] = useState(currentMonth());
   const { from, to } = monthRange(month);
-  const page = useApi(`/api/v1/transactions?fromDate=${from}&toDate=${to}&sort=transactionDate,desc&size=${PAGE_SIZE}`);
+  const page = useApi(`/api/v1/transactions?fromDate=${from}&toDate=${to}&sort=transactionDate,desc&sort=createdAt,desc&size=${PAGE_SIZE}`);
   const profile = useApi('/api/v1/users/me');
   const categories = useApi('/api/v1/categories');
 

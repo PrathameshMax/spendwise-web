@@ -30,3 +30,8 @@ test('a date reads as day and short month', () => {
 test("today is the browser's calendar date in the API's format", () => {
   expect(today(new Date(2027, 0, 5))).toBe('2027-01-05');
 });
+
+test('an amount with paise shows them, a whole amount does not', () => {
+  expect(formatMoney(450.5, 'INR')).toBe('₹450.50');
+  expect(formatMoney(4900, 'INR')).toBe('₹4,900');
+});

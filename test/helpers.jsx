@@ -24,3 +24,11 @@ export function openApp(path) {
   window.history.pushState({}, '', path);
   render(<App />);
 }
+
+export const profile = { email: 'alice@spendwise.dev', preferredCurrency: 'INR' };
+export const emptyMonth = { totalSpent: 0, totalIncome: 0, expenseCount: 0, categories: [] };
+
+// The API as Alice sees it: her profile, and the same insights for any month
+export function aliceApi(insights = emptyMonth) {
+  return (path) => (path === '/api/v1/users/me' ? json(profile) : json(insights));
+}

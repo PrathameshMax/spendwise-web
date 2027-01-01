@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { dayLabel, formatMoney, today } from '../format';
-import { post } from '../gateway';
+import { describeRefusal, post } from '../gateway';
+import FormStatus from './FormStatus.jsx';
 
 // What the service would refuse anyway, said before sending: the first problem, or null
 function problemWith(entry) {
@@ -8,13 +9,6 @@ function problemWith(entry) {
   if (!(entry.amount > 0)) return 'Enter an amount above 0.';
   if (!entry.transactionDate || entry.transactionDate > today()) return 'Choose a date, today or earlier.';
   return null;
-}
-
-// What to say when the API says no
-function refusal(error) {
-  if (error.status === 401) return 'Your session has ended. Sign in again, then add it.';
-  if (error.status === 403) return 'The change was refused (403). Reload the page and try again.';
-  return error.message;
 }
 
 // Adds one transaction in the user's currency; onSaved gets what the service saved
@@ -48,7 +42,7 @@ export default function AddTransactionForm({ categories, currency, onSaved }) {
       });
       onSaved(saved);
     } catch (error) {
-      setStatus({ kind: 'error', message: refusal(error), reference: error.reference });
+      setStatus({ kind: 'error', message: describeRefusal(error), reference: error.reference });
     }
   }
 
@@ -84,22 +78,7 @@ export default function AddTransactionForm({ categories, currency, onSaved }) {
         Description
         <input name="description" maxLength={500} />
       </label>
-      {status.kind === 'error' ? (
-        <p className="form-message form-error" role="alert">
-          Not saved. {status.message}
-          {status.reference ? (
-            <>
-              {' '}
-              (reference <code>{status.reference}</code>)
-            </>
-          ) : null}
-        </p>
-      ) : null}
-      {status.kind === 'saved' ? (
-        <p className="form-message" role="status">
-          {status.message}
-        </p>
-      ) : null}
+      <FormStatus status={status} />
       <button type="submit" className="button" disabled={status.kind === 'saving'}>
         {status.kind === 'saving' ? 'Saving...' : 'Add'}
       </button>

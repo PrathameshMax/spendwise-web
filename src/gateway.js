@@ -128,3 +128,11 @@ export async function post(path, body) {
   }
   return result.body;
 }
+
+// What to tell the user when a change is refused: the service's own words,
+// except where a plain next step helps more
+export function describeRefusal(error) {
+  if (error.status === 401) return 'Your session has ended. Sign in again, then add it.';
+  if (error.status === 403) return 'The change was refused (403). Reload the page and try again.';
+  return error.message;
+}

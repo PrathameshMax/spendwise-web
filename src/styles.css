@@ -535,3 +535,46 @@ pre {
 .transactions .income {
   color: var(--success-border);
 }
+
+/* Forms: each label above its field, as many columns as fit */
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.form input,
+.form select {
+  font: inherit;
+  color: var(--text);
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.form .wide,
+.form-message {
+  grid-column: 1 / -1;
+}
+
+.form-message {
+  margin: 0;
+  color: var(--success-border);
+}
+
+.form-error {
+  color: var(--error-border);
+}
+
+.form .button {
+  justify-self: start;
+}

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { currentMonth, dayLabel, formatMoney, monthLabel, monthRange, shiftMonth } from '../src/format';
+import { currentMonth, dayLabel, formatMoney, monthLabel, monthRange, shiftMonth, today } from '../src/format';
 
 test('months move across the year boundary', () => {
   expect(shiftMonth('2027-01', -1)).toBe('2026-12');
@@ -25,4 +25,8 @@ test('a month runs from the 1st to its last day, leap years included', () => {
 
 test('a date reads as day and short month', () => {
   expect(dayLabel('2026-12-04')).toBe('4 Dec');
+});
+
+test("today is the browser's calendar date in the API's format", () => {
+  expect(today(new Date(2027, 0, 5))).toBe('2027-01-05');
 });

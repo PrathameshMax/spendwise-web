@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AddTransactionForm from '../components/AddTransactionForm.jsx';
 import ApiData from '../components/ApiData.jsx';
 import MonthPicker from '../components/MonthPicker.jsx';
 import { currentMonth, dayLabel, formatMoney, monthLabel, monthRange } from '../format';
@@ -12,16 +13,37 @@ export default function TransactionsPage() {
   const [month, setMonth] = useState(currentMonth());
   const { from, to } = monthRange(month);
   const page = useApi(`/api/v1/transactions?fromDate=${from}&toDate=${to}&sort=transactionDate,desc&size=${PAGE_SIZE}`);
+  const profile = useApi('/api/v1/users/me');
+  const categories = useApi('/api/v1/categories');
+
+  // Show the month the new transaction is in, loaded again so it's in the list
+  function saved(transaction) {
+    setMonth(transaction.transactionDate.slice(0, 7));
+    page.reload();
+  }
+
   return (
-    <section className="card">
-      <div className="card-head">
-        <h2>Transactions</h2>
-        <MonthPicker month={month} onChange={setMonth} />
-      </div>
-      <ApiData api={page}>
-        {(data) => <TransactionTable data={data} month={month} />}
-      </ApiData>
-    </section>
+    <>
+      <section className="card">
+        <h2>Add a transaction</h2>
+        <ApiData api={profile}>
+          {(me) => (
+            <ApiData api={categories}>
+              {(list) => <AddTransactionForm categories={list} currency={me.preferredCurrency} onSaved={saved} />}
+            </ApiData>
+          )}
+        </ApiData>
+      </section>
+      <section className="card">
+        <div className="card-head">
+          <h2>Transactions</h2>
+          <MonthPicker month={month} onChange={setMonth} />
+        </div>
+        <ApiData api={page}>
+          {(data) => <TransactionTable data={data} month={month} />}
+        </ApiData>
+      </section>
+    </>
   );
 }
 

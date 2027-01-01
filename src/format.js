@@ -41,3 +41,8 @@ export function dayLabel(date) {
   const [year, mon, day] = date.split('-').map(Number);
   return new Date(year, mon - 1, day).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 }
+
+// Today by the browser's calendar, in the API's date format: '2027-01-01'
+export function today(now = new Date()) {
+  return `${currentMonth(now)}-${pad(now.getDate())}`;
+}

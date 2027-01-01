@@ -168,52 +168,8 @@ pre {
   font-size: 1.05rem;
 }
 
-.facts {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.45rem 1.25rem;
-  margin: 0 0 0.75rem;
-}
-
-.facts dt {
-  color: var(--muted);
-}
-
-.facts dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.chips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.chip {
-  font-size: 0.8rem;
-  padding: 0.1rem 0.55rem;
-  border-radius: 999px;
-  background: #eef1f0;
-  border: 1px solid var(--border);
-}
-
-.chip-strong {
-  background: var(--success-bg);
-  border-color: var(--success-border);
-  font-weight: 600;
-}
-
 .muted {
   color: var(--muted);
-}
-
-.small {
-  font-size: 0.85rem;
-  margin-bottom: 0;
 }
 
 .actions {
@@ -254,16 +210,6 @@ pre {
   background: #eef4f1;
 }
 
-.button-danger {
-  background: var(--surface);
-  color: var(--error-border);
-  border-color: var(--error-border);
-}
-
-.button-danger:hover {
-  background: var(--error-bg);
-}
-
 .http-result {
   margin-top: 1rem;
   border-top: 1px solid var(--border);
@@ -302,53 +248,13 @@ pre {
   margin-top: 1rem;
 }
 
-.check + .check {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-
-.check-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.verdict {
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  padding: 0.1rem 0.55rem;
-  border-radius: 6px;
-  color: #fff;
-}
-
-.verdict-pass {
-  background: var(--success-border);
-}
-
-.verdict-fail {
-  background: var(--error-border);
-}
-
-.json,
-.cmd {
+.json {
   background: #1e2623;
   color: #e6efe9;
   padding: 0.75rem 0.9rem;
   border-radius: 8px;
   overflow-x: auto;
   margin: 0.6rem 0 0;
-}
-
-.checklist {
-  margin: 0 0 1rem;
-  padding-left: 1.2rem;
-}
-
-.checklist li + li {
-  margin-top: 0.6rem;
 }
 
 .loading {
@@ -499,4 +405,103 @@ pre {
 
 .bars li.over .bar div {
   background: var(--error-border);
+}
+
+/* Transactions: a table that scrolls sideways on a narrow screen */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.transactions {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.transactions th,
+.transactions td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.transactions th {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.transactions td:nth-child(2) {
+  white-space: normal;
+}
+
+.transactions .num {
+  text-align: right;
+}
+
+.transactions .income {
+  color: var(--success-border);
+}
+
+/* Forms: each label above its field, as many columns as fit */
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.form input,
+.form select {
+  font: inherit;
+  color: var(--text);
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.form .wide,
+.form-message {
+  grid-column: 1 / -1;
+}
+
+.form-message {
+  margin: 0;
+  color: var(--success-border);
+}
+
+.form-error {
+  color: var(--error-border);
+}
+
+.form .button {
+  justify-self: start;
+}
+
+/* Phone and keyboard: the top bar and menu wrap on a narrow screen, menu links
+   are tall enough to tap, and keyboard focus shows the same ring everywhere */
+.topbar {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.nav {
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.nav a {
+  padding: 0.625rem 0.25rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--info-border);
+  outline-offset: 2px;
 }

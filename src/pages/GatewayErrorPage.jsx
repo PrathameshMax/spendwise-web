@@ -9,24 +9,12 @@ export default function GatewayErrorPage({ unreachableUrl, result, clientMessage
     return (
       <>
         <StatusBanner tone="error" title="Cannot reach the API gateway">
-          No response from <code>{unreachableUrl}</code>. The gateway is stopped, still starting, or blocked.
+          No response from <code>{unreachableUrl}</code>. It is stopped, still starting, or blocked. Try again in a
+          minute.
         </StatusBanner>
-        <section className="card">
-          <h2>Check</h2>
-          <ul className="checklist">
-            <li>
-              Is it running and healthy?
-              <pre className="cmd">docker compose ps api-gateway</pre>
-            </li>
-            <li>
-              Why did it stop or fail to start?
-              <pre className="cmd">docker logs spendwise-api-gateway --tail 50</pre>
-            </li>
-          </ul>
-          <button type="button" className="button" onClick={onRetry}>
-            Retry
-          </button>
-        </section>
+        <button type="button" className="button" onClick={onRetry}>
+          Retry
+        </button>
       </>
     );
   }

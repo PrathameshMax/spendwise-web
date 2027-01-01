@@ -113,3 +113,26 @@ export async function get(path) {
   }
   return result.body;
 }
+
+// POST a JSON body through the gateway: the saved resource on 2xx, an ApiError otherwise.
+// The gateway accepts a change only when the X-XSRF-TOKEN header matches its XSRF-TOKEN
+// cookie. Another site can make the browser send the cookie, but it can't read it to copy it.
+export async function post(path, body) {
+  const result = await request(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-XSRF-TOKEN': readCsrfToken() ?? '' },
+    body: JSON.stringify(body),
+  });
+  if (!result.ok) {
+    throw new ApiError(result);
+  }
+  return result.body;
+}
+
+// What to tell the user when a change is refused: the service's own words,
+// except where a plain next step helps more
+export function describeRefusal(error) {
+  if (error.status === 401) return 'Your session has ended. Sign in again, then add it.';
+  if (error.status === 403) return 'The change was refused (403). Reload the page and try again.';
+  return error.message;
+}

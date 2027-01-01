@@ -6,9 +6,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
 COPY . .
 # Vite inlines VITE_* values into the bundle at build time.
 ARG VITE_GATEWAY_URL=http://localhost:8080
-ARG VITE_KEYCLOAK_ACCOUNT_URL=http://localhost:8180/realms/spendwise/account
-ENV VITE_GATEWAY_URL=${VITE_GATEWAY_URL} \
-    VITE_KEYCLOAK_ACCOUNT_URL=${VITE_KEYCLOAK_ACCOUNT_URL}
+ENV VITE_GATEWAY_URL=${VITE_GATEWAY_URL}
 RUN npm run build
 
 # Non-root nginx (uid 101), listens on 8080.

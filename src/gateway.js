@@ -53,25 +53,6 @@ async function request(path, init = {}) {
 
 export const fetchSessionUser = () => request('/bff/user');
 
-export const fetchMyProfile = () => request('/api/v1/users/me');
-
-// CSRF check: a harmless session-authenticated write (sets the currency it
-// already has). With includeCsrfToken=false the gateway must answer 403.
-export function updateMyCurrency({ includeCsrfToken }) {
-  const headers = { 'Content-Type': 'application/json' };
-  if (includeCsrfToken) {
-    const csrfToken = readCsrfToken();
-    if (csrfToken) {
-      headers['X-XSRF-TOKEN'] = csrfToken;
-    }
-  }
-  return request('/api/v1/users/me', {
-    method: 'PATCH',
-    headers,
-    body: JSON.stringify({ preferredCurrency: 'INR' }),
-  });
-}
-
 export const loginUrl = () => `${GATEWAY_URL}${LOGIN_PATH}`;
 
 export function startLogin() {
@@ -111,4 +92,24 @@ export function describeProblem(result) {
     };
   }
   return { title: `HTTP ${result.status}`, detail: typeof body === 'string' ? body.slice(0, 300) : null };
+}
+
+// Any answer that isn't 2xx, with what a page needs to explain it.
+export class ApiError extends Error {
+  constructor(result) {
+    const { title, detail } = describeProblem(result);
+    super(detail ? `${title}: ${detail}` : title);
+    this.name = 'ApiError';
+    this.status = result.status;
+    this.reference = result.correlationId ?? result.body?.requestId;
+  }
+}
+
+// GET a JSON resource through the gateway: its body on 2xx, an ApiError otherwise.
+export async function get(path) {
+  const result = await request(path);
+  if (!result.ok) {
+    throw new ApiError(result);
+  }
+  return result.body;
 }

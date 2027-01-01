@@ -13,4 +13,17 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
   },
+  // npm test: Vitest runs test/ in a simulated browser (jsdom); globals lets
+  // Testing Library clear the page after each test. Coverage goes to
+  // coverage/lcov.info for SonarCloud.
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{js,jsx}'],
+      exclude: ['src/main.jsx'],
+      reporter: ['text', 'lcov'],
+    },
+  },
 });

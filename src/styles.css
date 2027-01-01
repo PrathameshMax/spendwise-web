@@ -490,3 +490,13 @@ pre {
   height: 100%;
   background: var(--brand);
 }
+
+/* A budget that's over its limit: red bar and amount */
+.bars li.over span + span {
+  color: var(--error-border);
+  font-weight: 600;
+}
+
+.bars li.over .bar div {
+  background: var(--error-border);
+}

@@ -28,7 +28,11 @@ export function openApp(path) {
 export const profile = { email: 'alice@spendwise.dev', preferredCurrency: 'INR' };
 export const emptyMonth = { totalSpent: 0, totalIncome: 0, expenseCount: 0, categories: [] };
 
-// The API as Alice sees it: her profile, and the same insights for any month
-export function aliceApi(insights = emptyMonth) {
-  return (path) => (path === '/api/v1/users/me' ? json(profile) : json(insights));
+// The API as Alice sees it: her profile, and the same insights and budgets for any month
+export function aliceApi(insights = emptyMonth, budgets = []) {
+  return (path) => {
+    if (path === '/api/v1/users/me') return json(profile);
+    if (path === '/api/v1/budgets/summary') return json(budgets);
+    return json(insights);
+  };
 }

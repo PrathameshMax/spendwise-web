@@ -28,3 +28,16 @@ export function formatMoney(amount, currency) {
     maximumFractionDigits: 0,
   }).format(amount);
 }
+
+// The first and last day of a month: monthRange('2028-02') is { from: '2028-02-01', to: '2028-02-29' }
+export function monthRange(month) {
+  const [year, mon] = month.split('-').map(Number);
+  const lastDay = new Date(year, mon, 0).getDate();
+  return { from: `${month}-01`, to: `${month}-${pad(lastDay)}` };
+}
+
+// '4 Dec' for '2026-12-04', read as a calendar date with no time zone shift
+export function dayLabel(date) {
+  const [year, mon, day] = date.split('-').map(Number);
+  return new Date(year, mon - 1, day).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+}

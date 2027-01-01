@@ -500,3 +500,38 @@ pre {
 .bars li.over .bar div {
   background: var(--error-border);
 }
+
+/* Transactions: a table that scrolls sideways on a narrow screen */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.transactions {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.transactions th,
+.transactions td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.transactions th {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.transactions td:nth-child(2) {
+  white-space: normal;
+}
+
+.transactions .num {
+  text-align: right;
+}
+
+.transactions .income {
+  color: var(--success-border);
+}

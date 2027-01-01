@@ -1,8 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { expect, test, vi } from 'vitest';
-import { fakeGateway, json, openApp, signedIn } from './helpers.jsx';
-
-const profile = { email: 'alice@spendwise.dev', preferredCurrency: 'INR' };
+import { aliceApi, fakeGateway, json, openApp, signedIn } from './helpers.jsx';
 
 test('a visitor sees the landing page with Sign in and no menu', async () => {
   fakeGateway(() => json(null, 401));
@@ -21,7 +19,7 @@ test('a visitor who opens a signed-in page is sent to the landing page', async (
 });
 
 test('a signed-in user at / goes on to the dashboard, with the menu', async () => {
-  signedIn(() => json(profile));
+  signedIn(aliceApi());
   openApp('/');
   await screen.findByText('Signed in as Alice.');
   expect(window.location.pathname).toBe('/dashboard');
@@ -29,7 +27,7 @@ test('a signed-in user at / goes on to the dashboard, with the menu', async () =
 });
 
 test('the menu opens Transactions and Budgets', async () => {
-  signedIn(() => json(profile));
+  signedIn(aliceApi());
   openApp('/dashboard');
   fireEvent.click(await screen.findByRole('link', { name: 'Transactions' }));
   expect(window.location.pathname).toBe('/transactions');
@@ -40,7 +38,7 @@ test('the menu opens Transactions and Budgets', async () => {
 test('Sign out posts the CSRF token to the gateway', async () => {
   const submit = vi.spyOn(HTMLFormElement.prototype, 'submit').mockImplementation(() => {});
   document.cookie = 'XSRF-TOKEN=token-123';
-  signedIn(() => json(profile));
+  signedIn(aliceApi());
   openApp('/dashboard');
   fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
   const form = submit.mock.contexts[0];

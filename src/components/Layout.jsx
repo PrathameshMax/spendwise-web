@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router';
-import { GATEWAY_URL } from '../config';
+import { ENV_NAME, GATEWAY_URL } from '../config';
 import { readCsrfToken, submitLogout } from '../gateway';
 import GatewayErrorPage from '../pages/GatewayErrorPage.jsx';
 import LoadingPage from '../pages/LoadingPage.jsx';
@@ -38,7 +38,7 @@ export default function Layout() {
             </button>
           </nav>
         ) : null}
-        <span className="env-tag">local dev</span>
+        <span className="env-tag">{ENV_NAME}</span>
       </header>
       <main className="content">{page}</main>
       <footer className="footer">

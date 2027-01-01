@@ -9,3 +9,6 @@ export const KEYCLOAK_ACCOUNT_URL = trimSlash(
 
 // Must match spendwise.security.keycloak.registration-id in config-repo/api-gateway.yml.
 export const LOGIN_PATH = '/oauth2/authorization/keycloak';
+
+// Shown in the top bar, so nobody mistakes one environment for another.
+export const ENV_NAME = import.meta.env.VITE_ENV_NAME ?? 'local dev';
